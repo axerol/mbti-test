@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="🌸 超可爱的 MBTI 性格测试 - 48道专业题目，16种人格类型完整解析，卡通动漫风格，免费在线测试！">
+  <meta name="keywords" content="MBTI,性格测试,人格测试,16型人格,心理测试,卡通风格">
+  <meta property="og:title" content="🌸 MBTI 性格测试 - 发现最真实的自己">
+  <meta property="og:description" content="48道专业测试题，16种人格完整解析，卡通动漫风格，免费在线测试！">
+  <meta property="og:type" content="website">
+  <title>🌸 MBTI 性格测试 - 发现最真实的自己</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+</head>
+<body>
+
+  <!-- 背景装饰 -->
+  <div class="bg-circle bg-circle-1"></div>
+  <div class="bg-circle bg-circle-2"></div>
+  <div class="bg-circle bg-circle-3"></div>
+  <div class="bg-circle bg-circle-4"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- 主容器 -->
+  <div class="app-container">
+
+    <!-- ==================== 欢迎页 ==================== -->
+    <div class="page active" id="page-welcome">
+      <div class="card">
+        <div class="welcome-header">
+          <div class="mascot-container">
+            <div class="mascot">
+              <div class="mascot-face">
+                <div class="mascot-eyes">
+                  <div class="mascot-eye"></div>
+                  <div class="mascot-eye"></div>
+                </div>
+                <div class="mascot-blush mascot-blush-left"></div>
+                <div class="mascot-blush mascot-blush-right"></div>
+              </div>
+            </div>
+          </div>
+          <h1 class="welcome-title">MBTI 性格测试</h1>
+          <p class="welcome-subtitle">🌸 发现最真实的自己，开启自我探索之旅</p>
+        </div>
+
+        <div class="welcome-features">
+          <div class="feature-item">
+            <span class="feature-icon">📝</span>
+            <span class="feature-label">48道精选题目</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔍</span>
+            <span class="feature-label">16种人格解析</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">💡</span>
+            <span class="feature-label">职业性格建议</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" id="btn-start">
+          ✨ 开始测试
+        </button>
+
+        <p style="text-align: center; margin-top: 16px; font-size: 0.8rem; color: #B2BEC3;">
+          ⏱️ 大约需要 5-8 分钟 · 请根据真实感受作答
+        </p>
+      </div>
+
+      <div class="card" style="text-align: center; padding: 20px 32px;">
+        <p style="font-size: 0.9rem; color: var(--text-light); margin: 0;">
+          📖 <strong>MBTI</strong>（Myers-Briggs Type Indicator）是全球应用最广泛的人格分类工具之一，
+          基于荣格心理学理论，帮助你更好地理解自己和他人 💕
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================== 测试页 ==================== -->
+    <div class="page" id="page-quiz">
+      <div class="card">
+        <!-- 进度条 -->
+        <div class="progress-section">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="progress-text">
+            <span id="progress-current">1</span>
+            <span>共 <span id="progress-total">48</span> 题</span>
+          </div>
+        </div>
+
+        <!-- 题号 -->
+        <span class="question-number" id="question-number">第 1 题 / 共 48 题</span>
+
+        <!-- 题目 -->
+        <p class="question-text" id="question-text"></p>
+
+        <!-- 选项 -->
+        <div class="options-list" id="options-list"></div>
+
+        <!-- 导航按钮 -->
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" id="btn-prev">← 上一题</button>
+          <button class="btn btn-primary" id="btn-next" disabled>下一题 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 过渡动画页 ==================== -->
+    <div class="page" id="page-transition">
+      <div class="card transition-page">
+        <div class="analyzing-animation">
+          <div class="analyzing-spinner"></div>
+          <p class="analyzing-text">
+            🔍 正在分析你的性格特质<span class="analyzing-dots"></span>
+          </p>
+        </div>
+        <p style="color: #B2BEC3; font-size: 0.9rem; margin-top: 8px;">
+          正在根据你的回答生成专属人格报告...
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================== 结果页 ==================== -->
+    <div class="page" id="page-result">
+      <!-- 类型展示 -->
+      <div class="card" style="text-align: center;">
+        <div class="result-type-badge" id="type-letters"></div>
+        <h2 class="type-name" id="type-name"></h2>
+        <p class="type-nickname">
+          <span id="type-emoji"></span> <span id="type-nickname"></span>
+        </p>
+        <p style="color: var(--text-light); font-size: 0.95rem; line-height: 1.7;" id="type-overview"></p>
+      </div>
+
+      <!-- 维度分析 -->
+      <div class="card">
+        <div class="section-title">📊 维度分析</div>
+        <div class="dimensions-section">
+          <!-- E/I -->
+          <div class="dimension-bar" id="dim-ei">
+            <div class="dimension-labels">
+              <span class="dim-left">E</span>
+              <span class="dim-right">I</span>
+            </div>
+            <div class="dimension-track">
+              <div class="dimension-fill ei" style="width: 50%;"></div>
+            </div>
+            <div class="dimension-percent"></div>
+          </div>
+          <!-- S/N -->
+          <div class="dimension-bar" id="dim-sn">
+            <div class="dimension-labels">
+              <span class="dim-left">S</span>
+              <span class="dim-right">N</span>
+            </div>
+            <div class="dimension-track">
+              <div class="dimension-fill sn" style="width: 50%;"></div>
+            </div>
+            <div class="dimension-percent"></div>
+          </div>
+          <!-- T/F -->
+          <div class="dimension-bar" id="dim-tf">
+            <div class="dimension-labels">
+              <span class="dim-left">T</span>
+              <span class="dim-right">F</span>
+            </div>
+            <div class="dimension-track">
+              <div class="dimension-fill tf" style="width: 50%;"></div>
+            </div>
+            <div class="dimension-percent"></div>
+          </div>
+          <!-- J/P -->
+          <div class="dimension-bar" id="dim-jp">
+            <div class="dimension-labels">
+              <span class="dim-left">J</span>
+              <span class="dim-right">P</span>
+            </div>
+            <div class="dimension-track">
+              <div class="dimension-fill jp" style="width: 50%;"></div>
+            </div>
+            <div class="dimension-percent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 优势 -->
+      <div class="card">
+        <div class="section-title">💪 核心优势</div>
+        <div class="tag-list" id="strengths-list"></div>
+      </div>
+
+      <!-- 劣势 -->
+      <div class="card">
+        <div class="section-title">⚡ 成长空间</div>
+        <div class="tag-list" id="weaknesses-list"></div>
+      </div>
+
+      <!-- 职业建议 -->
+      <div class="card">
+        <div class="section-title">💼 适合职业方向</div>
+        <div class="tag-list" id="careers-list"></div>
+      </div>
+
+      <!-- 匹配类型 -->
+      <div class="card">
+        <div class="section-title">💕 最佳人格搭档</div>
+        <div id="compatible-list"></div>
+      </div>
+
+      <!-- 格言 -->
+      <div class="card" style="text-align: center;">
+        <p style="font-size: 1.1rem; font-weight: 600; color: var(--pink); font-style: italic;" id="motto-text"></p>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-share">
+          📤 分享结果
+        </button>
+        <button class="btn btn-primary" id="btn-copy" style="background: linear-gradient(135deg, var(--purple), var(--blue)); box-shadow: 0 4px 16px rgba(167, 139, 250, 0.3);">
+          📋 复制报告
+        </button>
+        <button class="btn btn-secondary" id="btn-retake" style="grid-column: 1 / -1;">
+          🔄 重新测试
+        </button>
+      </div>
+
+      <!-- 声明 -->
+      <p style="text-align: center; margin-top: 20px; font-size: 0.78rem; color: #B2BEC3;">
+        ⚠️ 本测试仅供娱乐和参考，MBTI 结果不代表专业心理诊断。<br>
+        每个人都有独特的个性，人格类型只是了解自我的工具之一 💕
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/questions.js"></script>
+  <script src="js/types.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
